@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按专题整理与查找文档、笔记、代码和网页资料。">
+  <title>资料库</title>
+  <link rel="stylesheet" href="./assets/base.css">
+  <link rel="stylesheet" href="./assets/library.css">
+  <script src="./assets/library.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>资料库</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#catalog" aria-current="page">资料目录</a>
+        <a href="./guide.html">新增指南</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">资料库</h1>
+        <p>按专题整理文档、笔记、代码和链接。</p>
+      </div>
+      <a class="button" href="#catalog">浏览资料</a>
+    </section>
+
+    <section class="container catalog" id="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">资料目录</h2>
+      <p class="catalog-notice" id="catalog-notice" role="status" hidden>
+        <span id="catalog-notice-text"></span>
+        <a id="preview-help" href="./guide.html#preview" hidden>查看预览步骤</a>
+      </p>
+      <noscript>
+        <p class="catalog-notice">启用 JavaScript 后可浏览和筛选资料目录。</p>
+      </noscript>
+
+      <div class="catalog-layout" id="catalog-layout" hidden>
+        <aside class="topics" aria-labelledby="topics-title">
+          <h3 id="topics-title">专题</h3>
+          <div class="topic-controls" id="topic-controls" role="group" aria-labelledby="topics-title"></div>
+        </aside>
+        <div class="results">
+          <div class="filters" role="search" aria-label="筛选资料">
+            <div class="search-field">
+              <label class="visually-hidden" for="search">搜索资料</label>
+              <input id="search" type="search" placeholder="搜索标题或关键词" autocomplete="off">
+            </div>
+            <div class="type-field">
+              <label class="visually-hidden" for="type-filter">资料类型</label>
+              <select id="type-filter">
+                <option value="">全部类型</option>
+              </select>
+            </div>
+          </div>
+          <div class="results-header">
+            <div class="results-title">
+              <h3 id="results-title">全部资料</h3>
+              <span id="results-count" role="status" aria-atomic="true"></span>
+            </div>
+            <button class="reset-button" id="reset" type="button" hidden>重置筛选</button>
+          </div>
+          <ul class="resource-list" id="resource-list" aria-labelledby="results-title"></ul>
+          <div class="empty-state" id="empty-state" hidden>
+            <p id="empty-state-text"></p>
+            <a id="empty-state-help" href="./guide.html#add-resource">查看新增指南</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <template id="resource-template">
+      <li class="resource">
+        <a class="resource-link">
+          <span class="resource-icon" aria-hidden="true"></span>
+          <div class="resource-copy">
+            <h4 class="resource-title"></h4>
+            <p class="resource-description"></p>
+          </div>
+          <div class="resource-meta">
+            <span class="resource-type"></span>
+            <span class="resource-detail"></span>
+          </div>
+        </a>
+      </li>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top">回到顶部</a>
+    </div>
+  </footer>
+</body>
+</html>

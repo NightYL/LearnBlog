@@ -1,0 +1,116 @@
+.content {
+  width: min(49rem, calc(100% - clamp(2rem, 8vw, 6rem)));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6vw, 4rem) 4rem;
+  line-height: 1.8;
+}
+
+.content-header {
+  margin-bottom: 1.6rem;
+}
+
+.content h1 {
+  font-size: clamp(2.1rem, 5.2vw, 3.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.content h1::before {
+  display: block;
+  width: 2.3rem;
+  height: 0.1875rem;
+  margin-bottom: 1rem;
+  border-radius: 1rem;
+  background: var(--red);
+  content: "";
+}
+
+.content h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  line-height: 1.35;
+}
+
+.content-header p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.content section {
+  margin-top: 2rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.content section p + p,
+.content ol > li + li {
+  margin-top: 0.55rem;
+}
+
+.content ol, .content ul {
+  padding-inline-start: 1.5rem;
+}
+
+.content-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  font-size: 0.9375rem;
+}
+
+.content-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.content code {
+  padding: 0.08em 0.3em;
+  border-radius: 0.24rem;
+  background: var(--blue-soft);
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+}
+
+.content pre {
+  margin-block: 1rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: #f6f9fe;
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.content pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.content dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) 1fr;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0;
+}
+
+.content dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 31rem) {
+  .content dl {
+    grid-template-columns: 1fr;
+  }
+
+  .content dd + dt {
+    margin-top: 0.5rem;
+  }
+}

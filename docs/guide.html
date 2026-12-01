@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="了解如何向资料库添加文件或链接，以及如何部署到 GitHub Pages。">
+  <title>新增资料指南 · 资料库</title>
+  <link rel="stylesheet" href="./assets/base.css">
+  <link rel="stylesheet" href="./assets/content.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>资料库</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./#catalog">资料目录</a>
+        <a href="./guide.html" aria-current="page">新增指南</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="content">
+    <header class="content-header">
+      <h1>新增资料指南</h1>
+      <p>每个专题用一个 JSON 文件维护。可以从空白的「通用」专题开始，也可以先建立自己的专题。</p>
+    </header>
+    <nav class="content-nav" aria-label="本页目录">
+      <a href="#add-resource">添加资料</a>
+      <a href="#add-topic">新增专题</a>
+      <a href="#preview">本地预览</a>
+      <a href="#publish">发布到 GitHub Pages</a>
+    </nav>
+
+    <section id="add-resource">
+      <h2>向现有专题添加资料</h2>
+      <ol>
+        <li>打开对应的专题文件。默认的「通用」专题位于 <code>docs/data/modules/general.json</code>。</li>
+        <li>把附件放进 <code>docs/materials/&lt;专题 ID&gt;/</code>。例如，把自己的 PDF 放在 <code>docs/materials/general/my-document.pdf</code>。在线资料直接使用网页地址。</li>
+        <li>首次添加时，将空数组 <code>[]</code> 替换为下面的示例，并填写自己的内容。以后在方括号内追加对象，用逗号分隔。</li>
+      </ol>
+      <pre><code>[
+  {
+    "title": "我的资料",
+    "description": "简要说明资料的内容和用途。",
+    "type": "document",
+    "url": "./materials/general/my-document.pdf",
+    "keywords": ["关键词"],
+    "source": "个人整理"
+  }
+]</code></pre>
+      <dl>
+        <dt><code>title</code> 与 <code>description</code></dt>
+        <dd>必填。填写资料标题和一句说明。</dd>
+        <dt><code>type</code></dt>
+        <dd>必填。使用总索引 <code>docs/data/catalog.json</code> 中 <code>types</code> 的键。</dd>
+        <dt><code>url</code></dt>
+        <dd>必填。站内路径从 <code>docs/</code> 开始，写作 <code>./materials/…</code>。引用网页时填写完整的 HTTPS 地址。</dd>
+        <dt><code>keywords</code> 与 <code>source</code></dt>
+        <dd>选填。关键词使用字符串数组，来源用简短文字注明。</dd>
+        <dt><code>download</code></dt>
+        <dd>选填。给站内文件设置为 <code>true</code> 时，点击条目可直接下载。</dd>
+      </dl>
+    </section>
+
+    <section id="add-topic">
+      <h2>新增一个专题</h2>
+      <ol>
+        <li>在 <code>docs/data/catalog.json</code> 的 <code>topics</code> 数组添加 <code>{ "id": "my-topic", "title": "我的专题" }</code>。ID 以小写英文字母开头，可包含小写字母、数字和连字符。</li>
+        <li>创建同名索引 <code>docs/data/modules/my-topic.json</code>，填入空数组 <code>[]</code> 或资料数组。</li>
+        <li>如有附件，创建 <code>docs/materials/my-topic/</code> 并将文件放进去。</li>
+      </ol>
+      <p>改名时编辑 <code>title</code>。调整数组中的位置即可改变显示顺序。想添加资料类型时，在 <code>types</code> 里新增映射，例如 <code>"slides": "幻灯片"</code>。</p>
+    </section>
+
+    <section id="preview">
+      <h2>本地预览</h2>
+      <p>在仓库根目录用 Python 3 启动本地服务。</p>
+      <pre><code>python -m http.server 8000 --bind 127.0.0.1 --directory docs</code></pre>
+      <p>浏览器打开 <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>，确认新条目能被搜索到，并点击检查阅读或下载。编辑 JSON 后刷新浏览器。</p>
+    </section>
+
+    <section id="publish">
+      <h2>发布到 GitHub Pages</h2>
+      <ol>
+        <li>把网站文件推送到自己的 GitHub 仓库。发布目录是 <code>docs/</code>，其中的 <code>.nojekyll</code> 会让 Pages 直接发布静态文件。</li>
+        <li>打开仓库的 <strong>Settings</strong>，进入 <strong>Pages</strong>。在 <strong>Build and deployment</strong> 中将来源设为 <strong>Deploy from a branch</strong>。</li>
+        <li>选择存放网站的分支（例如 <code>main</code>）和 <code>/docs</code>，然后点击 <strong>Save</strong>。发布完成后从 Pages 设置复制访问地址。</li>
+      </ol>
+      <p>普通项目站点使用 <code>https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/</code>。仓库名为 <code>&lt;用户名&gt;.github.io</code> 时，站点位于该域名的根路径。后续资料随发布分支的推送更新。<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub 官方发布文档</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="./#catalog">返回资料目录</a>
+    </div>
+  </footer>
+</body>
+</html>

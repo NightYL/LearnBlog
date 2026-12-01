@@ -1,0 +1,11 @@
+{
+  "topics": [
+    { "id": "general", "title": "通用" }
+  ],
+  "types": {
+    "document": "文档",
+    "note": "笔记",
+    "code": "代码",
+    "link": "链接"
+  }
+}
