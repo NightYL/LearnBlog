@@ -6,5 +6,12 @@
     "url": "https://www.shazam.com/song/1544491998/someone-like-you",
     "keywords": ["Adele", "阿黛尔", "英文歌词", "21"],
     "source": "Shazam"
+  },
+  {
+    "title": "一周减脂饮食计划",
+    "description": "用常见食材搭配 7 天三餐，附餐盘分量、食材替换和外食建议。",
+    "type": "document",
+    "url": "./materials/general/fat-loss-meal-plan.html",
+    "keywords": ["减脂计划", "减脂计划饮食", "减脂餐", "减重", "食谱", "体重管理"]
   }
 ]
