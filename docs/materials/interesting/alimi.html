@@ -3,29 +3,114 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="阿丽米热是小猪">
-  <title>阿丽米热</title>
+  <meta name="description" content="祝阿丽米热天天开心">
+  <title>祝阿丽米热天天开心</title>
   <link rel="stylesheet" href="../../assets/base.css">
-  <link rel="stylesheet" href="../../assets/content.css">
   <style>
-    .piglet-photo {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 0.75rem;
+    body {
+      background: radial-gradient(ellipse at 50% 44%, #ffedf3, #fff 72%);
+    }
+
+    .greeting {
+      --heart-duration: 2.4s;
+      display: grid;
+      min-height: 100svh;
+      place-content: center;
+      justify-items: center;
+      gap: clamp(0.8rem, 4vw, 1.6rem);
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .heart-frame {
+      width: clamp(9rem, 44vw, 16rem);
+      aspect-ratio: 1;
+      filter: drop-shadow(0 0.6rem 1.2rem #d8316033);
+    }
+
+    .heart-reveal {
+      display: grid;
+      height: 100%;
+      place-items: center;
+    }
+
+    .heart {
+      position: relative;
+      width: 54%;
+      aspect-ratio: 1;
+      transform: translateY(8%) rotate(-45deg);
+      background: #d83160;
+    }
+
+    .heart::before,
+    .heart::after {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: inherit;
+      content: "";
+    }
+
+    .heart::before {
+      transform: translateY(-50%);
+    }
+
+    .heart::after {
+      transform: translateX(50%);
+    }
+
+    .greeting h1 {
+      color: #75273e;
+      font-size: clamp(1.5rem, 5.7vw, 3.5rem);
+      letter-spacing: 0.045em;
+      line-height: 1.35;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .heart-reveal {
+        animation: reveal-heart var(--heart-duration) ease-in-out both;
+      }
+
+      .greeting h1 {
+        animation: reveal-greeting 0.8s ease-out var(--heart-duration) both;
+      }
+    }
+
+    @keyframes reveal-heart {
+      from {
+        clip-path: inset(100% 0 0);
+        opacity: 0.35;
+        transform: scale(0.9);
+      }
+
+      to {
+        clip-path: inset(0);
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes reveal-greeting {
+      from {
+        opacity: 0;
+        transform: translateY(0.6rem);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
 <body>
-
-  <main id="main" class="content">
-    <img class="piglet-photo" src="./piglet.png" alt="一只粉色小猪站在草地上看向镜头" width="1752" height="897">
-
-    <section id="content">
-      <h2>阿丽米热</h2>
-    </section>
+  <main id="main" class="greeting">
+    <div class="heart-frame" aria-hidden="true">
+      <div class="heart-reveal">
+        <div class="heart"></div>
+      </div>
+    </div>
+    <h1>祝阿丽米热天天开心</h1>
   </main>
-
-
 </body>
 </html>
