@@ -1,6 +1,7 @@
 {
   "topics": [
-    { "id": "general", "title": "通用" }
+    { "id": "general", "title": "通用" },
+    { "id": "interesting", "title": "有趣" }
   ],
   "types": {
     "document": "文档",
